@@ -14,13 +14,13 @@ Everything runs client-side; content is never uploaded.
 
 ## Usage
 
-Open `index.html` directly in a browser, or serve the directory:
+Visit <https://md.felipemarcon.dev/>.
+
+To preview locally, open `index.html` directly or serve the directory:
 
 ```sh
 python3 -m http.server 8000
 ```
-
-Then visit <http://localhost:8000/>.
 
 Keyboard: `Tab` inserts four spaces (or indents every selected line), `Shift+Tab` outdents, `Ctrl/Cmd+O` opens a file, and `Ctrl/Cmd+S` downloads the current Markdown.
 
@@ -29,7 +29,7 @@ Keyboard: `Tab` inserts four spaces (or indents every selected line), `Shift+Tab
 The **Copy link** button produces a URL such as:
 
 ```
-https://md.example.com/?text=%23+Hello%0A%0A-+one%0A-+two
+https://md.felipemarcon.dev/?text=%23+Hello%0A%0A-+one%0A-+two
 ```
 
 The `text` parameter is the URL-encoded Markdown (spaces may be `+` or `%20`). Because a raw `#` starts a URL fragment, hand-written links should encode it (`%23`). The app also accepts the friendlier unencoded form `?text=# Title` and a plain `# Heading` fragment.
