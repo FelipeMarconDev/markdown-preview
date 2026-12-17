@@ -14,7 +14,6 @@ Static Markdown editor/previewer. No package manager, build, test, lint, or type
 - `index.html` — app shell. The first-run sample is the inert `<script type="text/markdown" id="default-markdown">` block.
 - `app.js` — all behavior: theme, rendering, URL sharing, files, drafts, shortcuts.
 - `styles.css` — CSS variables under `:root` / `html[data-theme="dark"]`, layout, Markdown typography, mobile and print rules.
-- `index_markdown_input_preview.html` — old standalone prototype; not used by the app, do not extend it.
 - `README.md` — user-facing usage and deploy notes.
 
 ## Gotchas

@@ -12,7 +12,6 @@
     const root = document.documentElement;
     const editor = document.querySelector("#editor");
     const preview = document.querySelector("#preview");
-    const previewScroll = document.querySelector(".preview-scroll");
     const editorPane = document.querySelector(".editor-pane");
     const fileInput = document.querySelector("#file-input");
     const fileNameLabel = document.querySelector("#file-name");
@@ -441,7 +440,6 @@
         const shared = readSharedText();
         if (shared !== null) {
             setContent(shared, SHARE_NAME, false);
-            previewScroll.scrollTop = 0;
             return;
         }
 

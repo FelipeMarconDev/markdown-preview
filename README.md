@@ -57,10 +57,9 @@ Point the `md.felipemarcon.dev` host at the directory. The app also works from `
 | `styles.css` | Theme variables, layout, Markdown typography |
 | `app.js` | Theme, rendering, file loading, URL sharing, drafts |
 | `vendor/` | Pinned `marked` 18.4.2 and `DOMPurify` 3.5.1 (with licenses) |
-| `index_markdown_input_preview.html` | Old standalone prototype, kept for reference |
 
 Markdown is parsed with `marked` and sanitized with `DOMPurify` before being inserted into the page, since shared links are untrusted input.
 
 ## License
 
-Third-party licenses are in `vendor/`. Application code is provided as-is.
+MIT — see [LICENSE](LICENSE). Third-party licenses are in `vendor/`.
