@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A fast, offline-friendly Markdown editor and previewer with light and dark themes.">
+    <title>Markdown Preview</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230969da'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+    <script>
+        (() => {
+            let theme = null;
+            try {
+                theme = localStorage.getItem("md-theme");
+            } catch (error) {
+                theme = null;
+            }
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="toolbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">M↓</span>
+            <span>Markdown Preview</span>
+        </div>
+        <div class="toolbar-actions">
+            <button type="button" class="btn" id="open-file">Open file</button>
+            <button type="button" class="btn" id="copy-link">Copy link</button>
+            <button type="button" class="btn" id="download">Download</button>
+            <label class="theme-switch" title="Toggle light / dark mode">
+                <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode">
+                <span class="switch-track" aria-hidden="true">
+                    <span class="switch-thumb"></span>
+                </span>
+            </label>
+            <input type="file" id="file-input" accept=".md,.markdown,text/markdown,text/x-markdown" hidden>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="pane editor-pane" aria-label="Markdown editor">
+            <div class="pane-header">
+                <span class="pane-title">Markdown</span>
+                <span class="file-name" id="file-name">untitled.md</span>
+            </div>
+            <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"
+                placeholder="Paste Markdown here, drop a .md file, or open one from your computer…"></textarea>
+        </section>
+
+        <section class="pane preview-pane" aria-label="Markdown preview">
+            <div class="pane-header">
+                <span class="pane-title">Preview</span>
+                <span class="pane-hint">Updates as you type</span>
+            </div>
+            <div class="preview-scroll">
+                <article id="preview" class="markdown-body"></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span><b>Markdown Preview</b> <i>by</i> <a href="https://felipemarcon.dev">FelipeMarcon.dev</a></span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>Content stays in your browser</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="text/markdown" id="default-markdown">
+# Markdown Preview
+
+Paste Markdown on the left, drop a `.md` file, or open one from your computer. The preview updates as you type.
+
+> Everything runs in your browser. Your content is never uploaded.
+
+## Features
+
+- Live preview with GitHub-flavored Markdown
+- Light and dark themes, remembered between visits
+- Shareable links that carry the whole document in the URL
+- Drag and drop, file picker, and download
+
+## Try it
+
+- [x] Open a Markdown file
+- [x] Toggle the theme
+- [ ] Copy a share link
+
+| Element | Syntax |
+| --- | --- |
+| Heading | `# Title` |
+| Bold | `**text**` |
+| Code | `` `code` `` |
+| Link | `[label](https://example.com)` |
+
+```js
+function greet(name) {
+    return `Hello, ${name}!`;
+}
+```
+
+---
+    </script>
+
+    <script src="vendor/marked.min.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
